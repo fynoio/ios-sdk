@@ -31,8 +31,10 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
         if let isConnected = notification.userInfo?["isConnected"] as? Bool {
             if isConnected {
                 print("Connected to the network")
-                RequestHandler.shared.processRequests() {_ in }
-                RequestHandler.shared.processCBRequests() {_ in }
+                DispatchQueue.global(qos: .utility).async {
+                    RequestHandler.shared.processRequests() {_ in }
+                    RequestHandler.shared.processCBRequests() {_ in }
+                }
             }
         } else {
             print("Not connected to the network")

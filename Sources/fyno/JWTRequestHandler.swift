@@ -24,11 +24,7 @@ class JWTRequestHandler {
         }
         
         // Begin background task on the main thread
-        var backgroundTaskTemp: UIBackgroundTaskIdentifier = .invalid
-        DispatchQueue.main.sync {
-            backgroundTaskTemp = UIApplication.shared.beginBackgroundTask(expirationHandler: nil)
-        }
-        let backgroundTaskID = backgroundTaskTemp // immutable copy to avoid data race
+        let backgroundTaskID = Utilities.beginBackgroundTask()
         
         let session = URLSession(configuration: .default)
         var urlRequest = URLRequest(url: url)
