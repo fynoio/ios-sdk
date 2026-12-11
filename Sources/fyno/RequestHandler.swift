@@ -349,9 +349,7 @@ final class RequestHandler: @unchecked Sendable {
             }
         }
         
-        let backgroundTaskID: UIBackgroundTaskIdentifier = DispatchQueue.main.sync {
-            UIApplication.shared.beginBackgroundTask(expirationHandler: nil)
-        }
+        let backgroundTaskID: UIBackgroundTaskIdentifier = Utilities.beginBackgroundTask()
         
         let sessionConfig = URLSessionConfiguration.default
         // Optionally apply timeout if desired (TIMEOUT is ms)

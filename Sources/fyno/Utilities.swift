@@ -9,6 +9,16 @@ import SwiftyJSON
 @objc
 class Utilities : NSObject{
     nonisolated(unsafe) static let preferences = UserDefaults.standard
+    
+    /// Begins a background task from any thread. Calls `main.sync` only when not already on the main thread, to avoid a deadlock.
+    static func beginBackgroundTask() -> UIBackgroundTaskIdentifier {
+        if Thread.isMainThread {
+            return UIApplication.shared.beginBackgroundTask(expirationHandler: nil)
+        }
+        return DispatchQueue.main.sync {
+            UIApplication.shared.beginBackgroundTask(expirationHandler: nil)
+        }
+    }
         
     @objc public static func addImageAndActionButtons(bestAttemptContent: UNMutableNotificationContent, completion: @escaping (UNMutableNotificationContent) -> Void) {
         let declineAction = UNNotificationAction(identifier: "DECLINE_ACTION", title: "Decline", options: .destructive)
