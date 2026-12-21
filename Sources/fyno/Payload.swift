@@ -1,6 +1,7 @@
 import Foundation
 
-public class Payload {
+/// Mutated only while being built, before it is handed to a request.
+public class Payload: @unchecked Sendable {
     let distinctID: String?
     let status: Int?
     var pushToken:String?

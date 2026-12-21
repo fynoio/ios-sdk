@@ -3,9 +3,9 @@ import UIKit
 import SwiftyJSON
 
 @objc
-public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelegate {
+public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelegate, @unchecked Sendable {
     
-    @objc nonisolated(unsafe) public static let app = fyno()
+    @objc public static let app = fyno()
     
     var contentHandler: ((UNNotificationContent) -> Void)?
     var modifiedNotificationContent: UNMutableNotificationContent?
@@ -30,14 +30,11 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
     @objc func networkStatusChanged(_ notification: Notification) {
         if let isConnected = notification.userInfo?["isConnected"] as? Bool {
             if isConnected {
-                print("Connected to the network")
-                DispatchQueue.global(qos: .utility).async {
-                    RequestHandler.shared.processRequests() {_ in }
-                    RequestHandler.shared.processCBRequests() {_ in }
-                }
+                FynoLog.info("Connected to the network", .network)
+                RequestHandler.shared.flushQueuedRequests()
             }
         } else {
-            print("Not connected to the network")
+            FynoLog.info("Not connected to the network", .network)
         }
     }
     
@@ -46,6 +43,8 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
         integrationID: String,
         distinctId: String,
         version: String = "live",
+        baseURL: String? = nil,
+        callbackBaseURL: String? = nil,
         completionHandler: @escaping @Sendable (Result<Bool, Error>) -> Void
     ) {
         guard !workspaceID.isEmpty && !integrationID.isEmpty else {
@@ -55,10 +54,12 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                 userInfo: [NSLocalizedDescriptionKey:
                            "workspaceID and/or integrationID cannot be empty. Please check your configuration"]
             )
-            print(error.localizedDescription)
+            FynoLog.error(error.localizedDescription, .general)
             completionHandler(.failure(error))
             return
         }
+        
+        FynoConfig.configure(baseURL: baseURL, callbackBaseURL: callbackBaseURL)
         
         SQLHelper.shared.updateAllRequestsToNotProcessed()
         
@@ -97,7 +98,7 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
             case .failure(let error):
                 completionHandler(.failure(error))
             case .success(let success):
-                print("Fyno instance initialized successfully")
+                FynoLog.info("Fyno instance initialized successfully", .general)
                 completionHandler(.success(success))
             }
         }
@@ -106,22 +107,15 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
     
     @objc public func setdeviceToken (deviceToken: Data) -> Void {
         let token = deviceToken.map { String(format: "%.2hhx", $0) }.joined()
-        print("registered for remote notifications with token:\(token)")
+        FynoLog.sensitive("Registered for remote notifications with token:", token, .general)
         Utilities.setdeviceToken(deviceToken: token)
         Utilities.setDeviceTokenData(deviceTokenData: deviceToken)
     }
 
+    /// The APNs token (or, if none, the FCM token) registered with the SDK, without its prefix; "" if none.
     public func getPushNotificationToken () -> String {
-        var token = Utilities.getAPNsToken()
-        if token == "" {
-            token = Utilities.getFCMToken()
-        }
-        
-        if token == "" {
-            return token
-        }
-        
-        return String(token.split(separator: ":", maxSplits: 1)[1])
+        let apnsToken = Utilities.stripTokenPrefix(Utilities.getAPNsToken())
+        return apnsToken.isEmpty ? Utilities.stripTokenPrefix(Utilities.getFCMToken()) : apnsToken
     }
     
     public func registerPush(
@@ -137,13 +131,8 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                 }
             }
             
-            guard Utilities.isFynoInitialized() else {
-                let error = NSError(
-                    domain: "FynoSDK",
-                    code: 1,
-                    userInfo: [NSLocalizedDescriptionKey: "fyno instance not initialized"]
-                )
-                print(error.localizedDescription)
+            if let error = Utilities.notReadyError() {
+                FynoLog.error(error.localizedDescription, .general)
                 complete(.failure(error))
                 return
             }
@@ -157,9 +146,9 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                 payloadInstance.pushToken = Utilities.getFCMToken()
             }
             
-            if payloadInstance.pushToken == "apns_token:" || payloadInstance.pushToken == "fcm_token:" {
+            if Utilities.stripTokenPrefix(payloadInstance.pushToken ?? "").isEmpty {
                 let error = NSError(domain: "FynoSDK", code: 1, userInfo: [NSLocalizedDescriptionKey: "Push token not available"])
-                print(error.localizedDescription)
+                FynoLog.error(error.localizedDescription, .general)
                 complete(.failure(error))
                 return
             }
@@ -175,9 +164,8 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
     }
     
     public func registerInapp(integrationID: String, completionHandler: @escaping @Sendable (Result<Bool, Error>) -> Void){
-        if !Utilities.isFynoInitialized() {
-            let error = NSError(domain: "FynoSDK", code: 1, userInfo: [NSLocalizedDescriptionKey: "fyno instance not initialized"])
-            print(error.localizedDescription)
+        if let error = Utilities.notReadyError() {
+            FynoLog.error(error.localizedDescription, .general)
             completionHandler(.failure(error))
             return
         }
@@ -215,13 +203,15 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
         userName: String,
         completionHandler: @escaping @Sendable (Result<Bool, Error>) -> Void
     ) {
-        if !Utilities.isFynoInitialized() {
-            let error = NSError(
-                domain: "FynoSDK",
-                code: 1,
-                userInfo: [NSLocalizedDescriptionKey: "fyno instance not initialized"]
-            )
-            print(error.localizedDescription)
+        if let error = Utilities.notReadyError() {
+            FynoLog.error(error.localizedDescription, .general)
+            completionHandler(.failure(error))
+            return
+        }
+        
+        guard !newDistinctId.isEmpty else {
+            let error = NSError(domain: "FynoSDK", code: 3, userInfo: [NSLocalizedDescriptionKey: "distinct ID cannot be empty"])
+            FynoLog.error(error.localizedDescription, .general)
             completionHandler(.failure(error))
             return
         }
@@ -233,7 +223,7 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
         ) { @Sendable result in
             switch result {
             case .success:
-                print("merge successful")
+                FynoLog.info("Merge successful", .general)
                 if !userName.isEmpty {
                     Utilities.updateUserName(userName: userName) { @Sendable result in
                         switch result {
@@ -256,13 +246,8 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
         userName: String,
         completionHandler: @escaping @Sendable (Result<Bool, Error>) -> Void
     ) {
-        if !Utilities.isFynoInitialized() {
-            let error = NSError(
-                domain: "FynoSDK",
-                code: 1,
-                userInfo: [NSLocalizedDescriptionKey: "fyno instance not initialized"]
-            )
-            print(error.localizedDescription)
+        if let error = Utilities.notReadyError() {
+            FynoLog.error(error.localizedDescription, .general)
             completionHandler(.failure(error))
             return
         }
@@ -288,7 +273,7 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                 code: 1,
                 userInfo: [NSLocalizedDescriptionKey: "fyno instance not initialized"]
             )
-            print(error.localizedDescription)
+            FynoLog.error(error.localizedDescription, .general)
             completionHandler(.failure(error))
             return
         }
@@ -326,29 +311,24 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
     public func resetUser(
         completionHandler: @escaping @Sendable (Result<Bool, Error>) -> Void
     ) {
-        if !Utilities.isFynoInitialized() {
-            let error = NSError(
-                domain: "FynoSDK",
-                code: 1,
-                userInfo: [NSLocalizedDescriptionKey: "fyno instance not initialized"]
-            )
-            print(error.localizedDescription)
+        if let error = Utilities.notReadyError() {
+            FynoLog.error(error.localizedDescription, .general)
             completionHandler(.failure(error))
             return
         }
         
         if Utilities.getDistinctID().starts(with: "fytp:") {
-            print("can't reset temporary profile")
+            FynoLog.error("Can't reset a temporary profile", .general)
             completionHandler(.success(true))
             return
         }
         
         Utilities.deleteChannelData() { @Sendable result in
             switch result {
-            case .success(let success):
-                print("success delete channel")
-                completionHandler(.success(success))
-                
+            case .success:
+                FynoLog.info("Reset: push channel deleted", .general)
+                // Completion is reported once, after the new temporary profile is created below.
+
                 let myUUID = UUID()
                 let distinctID = "fytp:" + myUUID.uuidString
                 let payloadInstance = Payload(distinctID: distinctID)
@@ -356,32 +336,30 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                 Utilities.createUserProfile(payload: payloadInstance, forceCreate: true) { @Sendable result in
                     switch result {
                     case .success(let success):
-                        print("success create user")
+                        FynoLog.info("Reset: new user profile created", .general)
                         Utilities.setDistinctID(distinctID: distinctID)
-                        let payload = Payload(integrationId: Utilities.getintegrationID())
-                        
-                        if !Utilities.getAPNsToken().isEmpty {
-                            let apnsPayload = payload
-                            apnsPayload.pushToken = Utilities.getAPNsToken()
+                        // Separate instances: Payload is a class, and a shared one would make both
+                        // requests send whichever token was assigned last.
+                        if !Utilities.stripTokenPrefix(Utilities.getAPNsToken()).isEmpty {
+                            let apnsPayload = Payload(pushToken: Utilities.getAPNsToken(), integrationId: Utilities.getintegrationID())
                             Utilities.addChannelData(payload: apnsPayload) { @Sendable result in
                                 switch result {
                                 case .success:
-                                    print("addChannelData success")
+                                    FynoLog.info("Reset: APNs channel added", .general)
                                 case .failure(let error):
-                                    print(error.localizedDescription)
+                                    FynoLog.error("Reset: adding APNs channel failed: \(error.localizedDescription)", .general)
                                 }
                             }
                         }
                         
-                        if !Utilities.getFCMToken().isEmpty {
-                            let fcmPayload = payload
-                            fcmPayload.pushToken = Utilities.getFCMToken()
+                        if !Utilities.stripTokenPrefix(Utilities.getFCMToken()).isEmpty {
+                            let fcmPayload = Payload(pushToken: Utilities.getFCMToken(), integrationId: Utilities.getintegrationID())
                             Utilities.addChannelData(payload: fcmPayload) { @Sendable result in
                                 switch result {
                                 case .success:
-                                    print("addChannelData success")
+                                    FynoLog.info("Reset: FCM channel added", .general)
                                 case .failure(let error):
-                                    print(error.localizedDescription)
+                                    FynoLog.error("Reset: adding FCM channel failed: \(error.localizedDescription)", .general)
                                 }
                             }
                         }
@@ -398,73 +376,63 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
     
     public func requestNotificationAuthorization(completionHandler: @escaping (Bool) -> Void) {
         let center = UNUserNotificationCenter.current()
+        let completion = Box(completionHandler)
         center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             
             if !Utilities.getintegrationID().isEmpty {
                 self.registerPush(isAPNs: Utilities.getFCMToken().isEmpty) { result in
                     switch result {
                     case .success(let success):
-                        print(success)
+                        FynoLog.info("Push re-registration succeeded: \(success)", .general)
                     case .failure(let error):
-                        print(error)
+                        FynoLog.error("Push re-registration failed: \(error.localizedDescription)", .general)
                     }
                 }
             }
             
-            completionHandler(granted)
+            completion.value(granted)
         }
     }
     
     @objc public func registerForRemoteNotifications() {
-        if #available(iOS 13.0, *) {
-            Task {@MainActor in
-                UIApplication.shared.registerForRemoteNotifications()
-            }
-        } else {
-            // Fallback on earlier versions
+        Task {@MainActor in
+            UIApplication.shared.registerForRemoteNotifications()
         }
     }
     
     @objc public func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         // The notification was received while the app is active. Handle here. 
         // If you want to show the notification while the app is active, call the completion handler with .banner or .list
-        if #available(iOS 14.0, *) {
-            completionHandler([.banner, .list, .sound])
-        } else {
-            print("unsupported ios version, ios version less than 14.0")
-        }
+        completionHandler([.banner, .list, .sound])
     }
           
+    /// Receives every SDK log line as `(level, message)`, in addition to the system log.
+    /// Useful where Console.app is not available, e.g. to forward Notification Service Extension logs.
+    /// Called on arbitrary threads. Pass `nil` to stop.
+    @objc public func setLogHandler(_ handler: (@Sendable (String, String) -> Void)?) {
+        FynoLog.handler = handler
+    }
+
     @objc public func handleDidReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
+        FynoLog.info("Service extension: received notification \(request.identifier)")
         guard let bestAttemptContent = (request.content.mutableCopy() as? UNMutableNotificationContent) else{
+            FynoLog.error("Service extension: could not copy notification content, delivering it unchanged")
             contentHandler(request.content)
             return
         }
         
-        var callbackUrl : String = ""
-        print("Notification recieved")
+        let callbackUrl = Self.callbackURL(from: request.content.userInfo)
         
-        let provider = request.content.userInfo["provider"] as? String
-        
-        if provider == "fcm" {
-            let json = JSON.init(parseJSON: (request.content.userInfo["extraData"] as? String)!)
-            callbackUrl = json["callback"].stringValue
-        }
-        
-        if provider == "apns" {
-            if let alert = request.content.userInfo["extraData"] as? [String: Any] {
-                callbackUrl = alert["callback"] as? String ?? ""
-            }
-        }
-        
-        if !callbackUrl.isEmpty {
+        if callbackUrl.isEmpty {
+            FynoLog.info("Service extension: no callback URL (provider: '\(request.content.userInfo["provider"] as? String ?? "none")'), skipping RECEIVED")
+        } else {
             Utilities.callback(url: callbackUrl, action: "RECEIVED"){result in
                 switch(result)
                 {
                 case .success(let success):
-                    print(success)
+                    FynoLog.info("Service extension: RECEIVED callback sent: \(success)")
                 case .failure(let failure):
-                    print(failure)
+                    FynoLog.error("Service extension: RECEIVED callback failed: \(failure.localizedDescription)")
                 }
             }
         }
@@ -477,20 +445,10 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
         let content = response.notification.request.content
         var callbackUrl : String = ""
         
-        let provider = content.userInfo["provider"] as? String
-        
-        if provider == "fcm" {
-            let json = JSON.init(parseJSON: (content.userInfo["extraData"] as? String)!)
-            callbackUrl = json["callback"].stringValue
-        }
-        
-        if provider == "apns" {
-            if let alert = content.userInfo["extraData"] as? [String: Any] {
-                callbackUrl = alert["callback"] as? String ?? ""
-            }
-        }
+        callbackUrl = Self.callbackURL(from: content.userInfo)
         
         var action: String = ""
+        var buttonLabel: String? = nil
         var additionalDataString = "{}"
         
         if let additionalData = content.userInfo["extraData"] as? [String: Any] {
@@ -498,32 +456,38 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
             if let jsonString = json.rawString() {
                 additionalDataString = jsonString
             } else {
-                print("Failed to convert dictionary to JSON string")
+                FynoLog.error("Failed to convert extraData to a JSON string")
             }
+        } else if let additionalData = content.userInfo["extraData"] as? String, !additionalData.isEmpty {
+            // FCM delivers extraData as a JSON string.
+            additionalDataString = additionalData
         } else {
-            print("extraData is not a valid dictionary")
+            FynoLog.info("extraData is missing")
         }
         
         if response.actionIdentifier == UNNotificationDismissActionIdentifier || response.actionIdentifier == "DECLINE_ACTION"{
             // The user dismissed the notification.
-            print("Notification Dismissed")
+            FynoLog.info("Notification dismissed")
             NotificationCenter.default.post(name: NSNotification.Name("onNotificationDismissed"), object: additionalDataString)
             action = "DISMISSED"
         } else {
-            print("Notification Clicked")
+            FynoLog.info("Notification clicked (action: '\(response.actionIdentifier)')")
             NotificationCenter.default.post(name: NSNotification.Name("onNotificationClicked"), object: additionalDataString)
             action = "CLICKED"
+            if response.actionIdentifier != UNNotificationDefaultActionIdentifier {
+                buttonLabel = Utilities.actionButtonTitle(for: response.actionIdentifier, in: content.userInfo)
+            }
         }
         
         if !callbackUrl.isEmpty
         {
-            Utilities.callback(url: callbackUrl, action: action){result in
+            Utilities.callback(url: callbackUrl, action: action, buttonLabel: buttonLabel){ [action] result in
                 switch(result)
                 {
                 case .success(let success):
-                    print(success)
+                    FynoLog.info("Notification \(action) callback sent: \(success)")
                 case .failure(let failure):
-                    print(failure)
+                    FynoLog.error("Notification \(action) callback failed: \(failure.localizedDescription)")
                 }
             }
         }
@@ -536,16 +500,12 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                     return
                 }
                 
-                if #available(iOS 13.0, *) {
-                    Task{@MainActor in
-                        UIApplication.shared.open(url) { (result) in
-                            if result {
-                                print("successfully opened deeplink")
-                            }
+                Task{@MainActor in
+                    UIApplication.shared.open(url) { (result) in
+                        if result {
+                            FynoLog.info("Opened deep link")
                         }
                     }
-                } else {
-                    // Fallback on earlier versions
                 }
             }
         }
@@ -559,25 +519,35 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                 return
             }
             
-            if #available(iOS 13.0, *) {
-                Task{@MainActor in
-                    UIApplication.shared.open(url)
-                }
-            } else {
-                // Fallback on earlier versions
+            Task{@MainActor in
+                UIApplication.shared.open(url)
             }
         }
         
         completionHandler()
     }
     
-    @available(iOS 14.0, *)
+    /// Fyno delivery-callback URL from a notification payload. APNs sends `extraData` as an object,
+    /// FCM as a JSON string; anything else (including non-Fyno pushes) yields "".
+    static func callbackURL(from userInfo: [AnyHashable: Any]) -> String {
+        switch userInfo["provider"] as? String {
+        case "fcm":
+            guard let extraData = userInfo["extraData"] as? String else { return "" }
+            return JSON(parseJSON: extraData)["callback"].stringValue
+        case "apns":
+            guard let extraData = userInfo["extraData"] as? [String: Any] else { return "" }
+            return extraData["callback"] as? String ?? ""
+        default:
+            return ""
+        }
+    }
+    
     public func handleNotification(userInfo: [AnyHashable: Any], completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         guard let aps = userInfo["aps"] as? [String: AnyObject] else {
             completionHandler([])
             return
         }
-        print("recieved notification")
+        FynoLog.info("handleNotification: received notification")
         
         let content = UNMutableNotificationContent()
         
@@ -606,7 +576,7 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                 
                 if ["image", "icon"].contains(type) {
                     do {
-                        print("image found")
+                        FynoLog.info("handleNotification: image attachment found")
                         let options: [String: Any]?
                         if type == "icon" {
                             options = [UNNotificationAttachmentOptionsThumbnailHiddenKey: true]
@@ -617,7 +587,7 @@ public class fyno:UNNotificationServiceExtension, UNUserNotificationCenterDelega
                         let unAttachment = try UNNotificationAttachment(identifier: identifier, url: fileURL, options: options)
                         unAttachments.append(unAttachment)
                     } catch {
-                        print("Error creating notification attachment: \(error)")
+                        FynoLog.error("handleNotification: could not create attachment: \(error.localizedDescription)")
                     }
                 }
             }

@@ -25,23 +25,23 @@ class SQLHelper: @unchecked Sendable {
     
     private func setupDatabase() {
         guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
-            fatalError("Unable to get the documents directory.")
+            // Never crash the host app: without a database requests fail with an error instead.
+            FynoLog.error("Unable to locate the documents directory; request queue disabled", .database)
+            return
         }
+        
+        // The directory is not guaranteed to exist (e.g. in some extension or test containers),
+        // and SQLite cannot create a database file in a missing directory.
+        try? FileManager.default.createDirectory(at: documentsDirectory, withIntermediateDirectories: true)
         
         let databasePath = documentsDirectory.appendingPathComponent("\(DatabaseConstants.databaseName).sqlite")
         
-        // Initialize the FMDatabase queue
-        databaseQueue = FMDatabaseQueue(path: databasePath.path)
-        
-        // Open the database
-        databaseQueue?.inDatabase {database in
-            if !(database.open()) {
-                fatalError("Unable to open the database.")
-            }
+        guard let queue = FMDatabaseQueue(path: databasePath.path) else {
+            FynoLog.error("Unable to open the request database; request queue disabled", .database)
+            return
         }
+        databaseQueue = queue
         
-        
-        // Create tables, perform initial setup, etc.
         createTables()
     }
         
@@ -74,7 +74,7 @@ class SQLHelper: @unchecked Sendable {
                 try database.executeUpdate(createReqTableQuery, values: nil)
                 try database.executeUpdate(createCBTableQuery, values: nil)
             } catch {
-                print("Error creating table: \(error.localizedDescription)")
+                FynoLog.error("Error creating table: \(error.localizedDescription)", .database)
             }
         }
     }
@@ -95,7 +95,7 @@ class SQLHelper: @unchecked Sendable {
             do {
                 try database.executeUpdate(updateQuery, values: [status, self.getCurrentTimestamp(), id])
             } catch {
-                print("Error updating status and last processed time: \(error.localizedDescription)")
+                FynoLog.error("Error updating status and last processed time: \(error.localizedDescription)", .database)
                 
             }
         }
@@ -119,7 +119,7 @@ class SQLHelper: @unchecked Sendable {
                 try database.executeUpdate(updateRequestQuery, values: ["not_processed", self.getCurrentTimestamp()])
                 try database.executeUpdate(updateCBQuery, values: ["not_processed", self.getCurrentTimestamp()])
             } catch {
-                print("Error updating all requests to not processed: \(error.localizedDescription)")
+                FynoLog.error("Error updating all requests to not processed: \(error.localizedDescription)", .database)
             }
         }
     }
@@ -128,7 +128,9 @@ class SQLHelper: @unchecked Sendable {
         return Int64(Date().timeIntervalSince1970 * 1000)
     }
     
-    func insertRequest(request: RequestHandler.Request, tableName: String) {
+    /// Saves a request and returns its row id, or nil if it could not be saved.
+    @discardableResult
+    func insertRequest(request: RequestHandler.Request, tableName: String) -> Int? {
         let insertQuery = """
                     INSERT INTO \(tableName) (
                     \(DatabaseConstants.columnUrl),
@@ -136,22 +138,26 @@ class SQLHelper: @unchecked Sendable {
                     \(DatabaseConstants.columnMethod),
                     \(DatabaseConstants.columnLastProcessedAt),
                     \(DatabaseConstants.columnStatus)
-                    ) VALUES (?, ?, ?, \(getCurrentTimestamp()), 'not_processed')
+                    ) VALUES (?, ?, ?, ?, 'not_processed')
                     """
         let values: [Any] = [
             request.url,
-            request.payload?.description ?? "",
-            request.method
+            request.payload?.rawString(options: []) ?? "",
+            request.method,
+            getCurrentTimestamp()
         ]
         
+        var rowID: Int?
         databaseQueue?.inDatabase {database in
             do {
                 try database.executeUpdate(insertQuery, values: values)
-                print("Insert request to SQLite successful")
+                rowID = Int(database.lastInsertRowId)
+                FynoLog.debug("Insert request to SQLite successful", .database)
             } catch {
-                print("Error inserting data: \(error.localizedDescription)")
+                FynoLog.error("Error inserting data: \(error.localizedDescription)", .database)
             }
         }
+        return rowID
     }
 
     func deleteRequestByID(id: Int?, tableName: String) {
@@ -164,17 +170,19 @@ class SQLHelper: @unchecked Sendable {
         databaseQueue?.inDatabase {database in
             do {
                 try database.executeUpdate(query, values: [id])
-                print("Delete request from SQLite successful")
+                FynoLog.debug("Delete request from SQLite successful", .database)
             } catch {
-                print("Error deleting data - \(error)")
+                FynoLog.error("Error deleting data: \(error.localizedDescription)", .database)
             }
         }
     }
     
-    func getNextRequest() -> [String: Any]? {
+    /// Oldest queued request in the table. Requests are processed one at a time per table,
+    /// so status is not used for selection (a row left "processing" by a killed process is retried).
+    func getNextRequest(tableName: String) -> [String: Any]? {
         var resultDict: [String: Any]? = nil
         
-        let query = "SELECT * FROM \(DatabaseConstants.reqTableName) ORDER BY \(DatabaseConstants.columnId) ASC LIMIT 1"
+        let query = "SELECT * FROM \(tableName) ORDER BY \(DatabaseConstants.columnId) ASC LIMIT 1"
         
         databaseQueue?.inDatabase { database in
             if let resultSet = database.executeQuery(query, withArgumentsIn: []) {
@@ -183,34 +191,12 @@ class SQLHelper: @unchecked Sendable {
                 }
                 resultSet.close()
             } else {
-                print("Failed to execute query: \(database.lastErrorMessage())")
+                FynoLog.error("Failed to execute query: \(database.lastErrorMessage())", .database)
             }
         }
         
         return resultDict
     }
-
-    
-    func getNextCBRequest() -> [String: Any]? {
-        var resultDict: [String: Any]? = nil
-        
-        let query = "SELECT * FROM \(DatabaseConstants.cbTableName) WHERE \(DatabaseConstants.columnStatus) = ? ORDER BY \(DatabaseConstants.columnId) ASC LIMIT 1"
-        let values: [Any] = ["not_processed"]
-        
-        databaseQueue?.inDatabase { database in
-            if let resultSet = database.executeQuery(query, withArgumentsIn: values) {
-                if resultSet.next() {
-                    resultDict = resultSet.resultDictionary as? [String: Any]
-                }
-                resultSet.close()
-            } else {
-                print("Failed to execute query: \(database.lastErrorMessage())")
-            }
-        }
-        
-        return resultDict
-    }
-
 }
 
 
