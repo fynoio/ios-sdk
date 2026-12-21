@@ -9,109 +9,189 @@ import SwiftyJSON
 @objc
 class Utilities : NSObject{
     nonisolated(unsafe) static let preferences = UserDefaults.standard
-    
-    /// Begins a background task from any thread. Calls `main.sync` only when not already on the main thread, to avoid a deadlock.
-    static func beginBackgroundTask() -> UIBackgroundTaskIdentifier {
-        if Thread.isMainThread {
-            return UIApplication.shared.beginBackgroundTask(expirationHandler: nil)
-        }
-        return DispatchQueue.main.sync {
-            UIApplication.shared.beginBackgroundTask(expirationHandler: nil)
-        }
-    }
         
     @objc public static func addImageAndActionButtons(bestAttemptContent: UNMutableNotificationContent, completion: @escaping (UNMutableNotificationContent) -> Void) {
-        let declineAction = UNNotificationAction(identifier: "DECLINE_ACTION", title: "Decline", options: .destructive)
-        
-        let categoryIdentifier = bestAttemptContent.userInfo["category"] as! String
-        
-        bestAttemptContent.categoryIdentifier = categoryIdentifier
-        
-        if let soundName = bestAttemptContent.userInfo["sound"] as? String, !soundName.isEmpty {
+        let userInfo = bestAttemptContent.userInfo
+        FynoLog.info("Rich content: payload keys = \(userInfo.keys.map { "\($0)" }.sorted())")
+        FynoLog.sensitive("Rich content: payload =", "\(userInfo)")
+
+        if let soundName = userInfo["sound"] as? String, !soundName.isEmpty {
             bestAttemptContent.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: soundName))
         } else {
             bestAttemptContent.sound = UNNotificationSound.default
         }
-        
-        let actions = bestAttemptContent.userInfo[AnyHashable("actions")] as? [[AnyHashable: Any]]
-        
-        let notificationActions = actions?.compactMap { actionDict -> UNNotificationAction? in
-            guard let link = actionDict["link"] as? String, let title = actionDict["title"] as? String else {
-                return nil
+
+        let content = Box(bestAttemptContent)
+        let completion = Box(completion)
+        // The category must be registered before the content is handed back, otherwise iOS
+        // renders the notification without its buttons. Only then is the image downloaded.
+        registerCategory(for: bestAttemptContent) {
+            attachImage(to: content.value) {
+                let result = content.value
+                FynoLog.info("Rich content: delivering notification (category: '\(result.categoryIdentifier)', attachments: \(result.attachments.count))")
+                completion.value(result)
             }
-            
-            return UNNotificationAction(identifier: link, title: title)
         }
-        
-        var categoryActions = [declineAction]
-        
-        if let notificationActions = notificationActions, !notificationActions.isEmpty {
-            categoryActions.insert(contentsOf: notificationActions, at: 0)
-        }
-        
-        let category = UNNotificationCategory(identifier: categoryIdentifier, actions: categoryActions, intentIdentifiers: [], options: .customDismissAction)
-        
-        UNUserNotificationCenter.current().getNotificationCategories { categories in
-            UNUserNotificationCenter.current().setNotificationCategories(categories.union(Set([category])))
-        }
-        
-        // added this sleep as there are issues in rendering notifications with action buttons but no image
-        Thread.sleep(forTimeInterval: 0.01)
-        
-        guard let attachmentURLString = bestAttemptContent.userInfo["urlImageString"] as? String,
-              let attachmentURL = URL(string: attachmentURLString) else {
-            completion(bestAttemptContent)
+    }
+
+    /// Registers the payload's category and action buttons, then calls `done` once iOS has stored them.
+    private static func registerCategory(for content: UNMutableNotificationContent, done: @escaping @Sendable () -> Void) {
+        // Pushes not sent by Fyno (or without buttons) have no category; leave their category untouched.
+        guard let categoryIdentifier = content.userInfo["category"] as? String, !categoryIdentifier.isEmpty else {
+            FynoLog.info("Buttons: no 'category' in payload, skipping action buttons")
+            done()
             return
         }
-        
-        let task = URLSession.shared.dataTask(with: attachmentURL) { (data, response, error) in
-            guard let data = data, let image = UIImage(data: data), let response = response else {
-                print("Error: \(String(describing: error))")
-                completion(bestAttemptContent)
-                return
-            }
-            
-            var imageData: Data?
-            var fileExtension: String?
-            
-            if response.mimeType == "image/png" {
-                imageData = image.pngData()
-                fileExtension = "png"
-            } else if response.mimeType == "image/jpeg" {
-                imageData = image.jpegData(compressionQuality: 1.0)
-                fileExtension = "jpeg"
-            } else {
-                print("Unsupported MIME type: \(String(describing: response.mimeType))")
-                completion(bestAttemptContent)
-                return
-            }
-            
-            guard let imageData = imageData, let fileExtension = fileExtension else {
-                print("Could not convert image to data.")
-                completion(bestAttemptContent)
-                return
-            }
-            
-            let fileManager = FileManager.default
-            let cacheDirectory = fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first!
-            let fileName = attachmentURL.lastPathComponent
-            let fileURL = cacheDirectory.appendingPathComponent("\(fileName).\(fileExtension)")
-            
-            do {
-                if fileManager.fileExists(atPath: fileURL.path) {
-                    try fileManager.removeItem(at: fileURL)
+        content.categoryIdentifier = categoryIdentifier
+
+        let notificationActions = parseActions(content.userInfo["actions"]).map {
+            UNNotificationAction(identifier: $0.link, title: $0.title)
+        }
+        let declineAction = UNNotificationAction(identifier: "DECLINE_ACTION", title: "Decline", options: .destructive)
+        let category = UNNotificationCategory(
+            identifier: categoryIdentifier,
+            actions: notificationActions + [declineAction],
+            intentIdentifiers: [],
+            options: .customDismissAction
+        )
+        FynoLog.info("Buttons: registering category '\(categoryIdentifier)' with actions \(category.actions.map(\.title))")
+
+        let center = UNUserNotificationCenter.current()
+        center.getNotificationCategories { categories in
+            // Replace any older category with the same id so its buttons are updated.
+            let others = categories.filter { $0.identifier != categoryIdentifier }
+            center.setNotificationCategories(others.union([category]))
+            // setNotificationCategories has no completion handler; reading the categories back goes through
+            // the same serial connection, so it returns only after the new category has been stored.
+            center.getNotificationCategories { stored in
+                if let registered = stored.first(where: { $0.identifier == categoryIdentifier }) {
+                    FynoLog.info("Buttons: category '\(categoryIdentifier)' registered with \(registered.actions.count) action(s)")
+                } else {
+                    FynoLog.error("Buttons: category '\(categoryIdentifier)' is missing after registration; buttons will not show")
                 }
-                try imageData.write(to: fileURL)
-                
-                let attachment = try UNNotificationAttachment(identifier: "\(fileName).\(fileExtension)", url: fileURL, options: nil)
-                bestAttemptContent.attachments = [attachment]
-            } catch {
-                print("Error writing image data to local URL: \(error.localizedDescription)")
+                done()
             }
-            
-            completion(bestAttemptContent)
+        }
+    }
+
+    /// Action buttons from the payload. APNs delivers `actions` as an array; FCM delivers every
+    /// data value as a string, so `actions` may also be a JSON-encoded array.
+    static func parseActions(_ raw: Any?) -> [(link: String, title: String)] {
+        let list: [[String: Any]]
+        switch raw {
+        case nil:
+            FynoLog.info("Buttons: no 'actions' in payload, only 'Decline' will be shown")
+            return []
+        case let array as [[String: Any]]:
+            list = array
+        case let string as String:
+            guard let data = string.data(using: .utf8),
+                  let array = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] else {
+                FynoLog.error("Buttons: 'actions' is a string but not a JSON array of objects")
+                FynoLog.sensitive("Buttons: raw 'actions' =", string)
+                return []
+            }
+            list = array
+        default:
+            FynoLog.error("Buttons: unexpected type for 'actions': \(type(of: raw!))")
+            return []
+        }
+
+        return list.compactMap { action in
+            guard let link = action["link"] as? String, !link.isEmpty,
+                  let title = action["title"] as? String, !title.isEmpty else {
+                FynoLog.error("Buttons: skipping action without 'link' or 'title': keys \(action.keys.sorted())")
+                return nil
+            }
+            return (link, title)
+        }
+    }
+
+    /// Downloads `urlImageString` and attaches it, then calls `done` (always exactly once).
+    private static func attachImage(to content: UNMutableNotificationContent, done: @escaping @Sendable () -> Void) {
+        guard let rawURL = content.userInfo["urlImageString"] as? String,
+              !rawURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            FynoLog.info("Image: no 'urlImageString' in payload, skipping image")
+            done()
+            return
+        }
+        guard let attachmentURL = imageURL(from: rawURL) else {
+            FynoLog.error("Image: 'urlImageString' is not a valid http(s) URL")
+            FynoLog.sensitive("Image: raw URL =", rawURL)
+            done()
+            return
+        }
+        FynoLog.sensitive("Image: downloading", attachmentURL.absoluteString)
+
+        // Stay well inside the ~30s a Notification Service Extension is given.
+        var request = URLRequest(url: attachmentURL)
+        request.timeoutInterval = 20
+
+        let content = Box(content)
+        let started = Date()
+        let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            let elapsed = String(format: "%.2fs", Date().timeIntervalSince(started))
+            if let error {
+                FynoLog.error("Image: download failed after \(elapsed): \(error.localizedDescription)")
+                done()
+                return
+            }
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            guard let data, !data.isEmpty, let response, (200..<300).contains(status) else {
+                FynoLog.error("Image: bad response after \(elapsed): HTTP \(status), \(data?.count ?? 0) bytes")
+                done()
+                return
+            }
+            FynoLog.info("Image: downloaded \(data.count) bytes in \(elapsed), HTTP \(status), MIME '\(response.mimeType ?? "none")'")
+
+            guard let fileExtension = imageFileExtension(mimeType: response.mimeType, url: attachmentURL, data: data) else {
+                FynoLog.error("Image: unsupported image type (MIME '\(response.mimeType ?? "none")'); only PNG, JPEG and GIF are supported")
+                done()
+                return
+            }
+
+            // Write the downloaded bytes as-is (no re-encoding), so GIFs stay animated and quality is kept.
+            let fileName = "\(UUID().uuidString).\(fileExtension)"
+            let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
+            do {
+                try data.write(to: fileURL)
+                let attachment = try UNNotificationAttachment(identifier: fileName, url: fileURL, options: nil)
+                content.value.attachments = [attachment]
+                FynoLog.info("Image: attached as .\(fileExtension)")
+            } catch {
+                FynoLog.error("Image: could not create attachment: \(error.localizedDescription)")
+            }
+            done()
         }
         task.resume()
+    }
+
+    /// Parses the image URL, percent-encoding characters such as spaces that `URL(string:)` rejects.
+    static func imageURL(from raw: String) -> URL? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let url = URL(string: trimmed)
+            ?? trimmed.addingPercentEncoding(withAllowedCharacters: .urlFragmentAllowed).flatMap(URL.init(string:))
+        guard let url, let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http" else { return nil }
+        return url
+    }
+
+    /// File extension for a notification image, from the response MIME type or, failing that, the URL.
+    static func imageFileExtension(mimeType: String?, url: URL, data: Data? = nil) -> String? {
+        switch mimeType?.lowercased() {
+        case "image/png": return "png"
+        case "image/jpeg", "image/jpg": return "jpg"
+        case "image/gif": return "gif"
+        default:
+            let ext = url.pathExtension.lowercased()
+            if ["png", "jpg", "jpeg", "gif"].contains(ext) { return ext }
+            // CDNs often serve images as application/octet-stream from extension-less URLs: check the bytes.
+            guard let data else { return nil }
+            let bytes = [UInt8](data.prefix(4))
+            if bytes.starts(with: [0x89, 0x50, 0x4E, 0x47]) { return "png" }
+            if bytes.starts(with: [0xFF, 0xD8, 0xFF]) { return "jpg" }
+            if bytes.starts(with: [0x47, 0x49, 0x46, 0x38]) { return "gif" }
+            return nil
+        }
     }
     
     public static func createUserProfile(
@@ -267,13 +347,13 @@ class Utilities : NSObject{
             let permissionStatus: Int
             switch settings.authorizationStatus {
             case .authorized, .provisional:
-                print("Authorized")
+                FynoLog.info("Notification permission: authorized", .general)
                 permissionStatus = 1
             case .denied:
-                print("Denied")
+                FynoLog.info("Notification permission: denied", .general)
                 permissionStatus = 0
             case .notDetermined:
-                print("Not determined, asking user for permission now")
+                FynoLog.info("Notification permission: not determined, asking the user now", .general)
                 fyno.app.requestNotificationAuthorization { granted in
                     if granted {
                         DispatchQueue.main.async {
@@ -283,15 +363,17 @@ class Utilities : NSObject{
                 }
                 permissionStatus = 0
             case .ephemeral:
-                print("ephemeral")
+                FynoLog.info("Notification permission: ephemeral", .general)
                 permissionStatus = 0
             @unknown default:
-                print("unknown status")
+                FynoLog.info("Notification permission: unknown status", .general)
                 permissionStatus = 0
             }
             
+            // Re-send when permission, profile or the token itself changed (APNs/FCM tokens can rotate).
             if permissionStatus != getPushPermission()
                 || getDistinctID() != getPushDistinctID()
+                || (payload.pushToken ?? "") != getRegisteredPushToken()
                 || getPushPermissionFirstTime() == false {
                 
                 let payloadInstance: JSON = [
@@ -318,6 +400,7 @@ class Utilities : NSObject{
                     case .success(let success):
                         setPushPermission(isNotificationPermissionEnabled: permissionStatus)
                         setPushDistinctID(fynoPushDistinctID: getDistinctID())
+                        setRegisteredPushToken(payload.pushToken ?? "")
                         setPushPermissionFirstTime(value: true)
                         completionHandler(.success(success))
                     case .failure(let error):
@@ -328,6 +411,15 @@ class Utilities : NSObject{
                 completionHandler(.success(true))
             }
         }
+    }
+    
+    /// Last push token successfully sent to Fyno.
+    static func setRegisteredPushToken(_ token: String) {
+        preferences.set(token, forKey: "fyno_registered_push_token")
+    }
+    
+    static func getRegisteredPushToken() -> String {
+        return preferences.string(forKey: "fyno_registered_push_token") ?? ""
     }
     
     public static func setPushPermissionFirstTime(value:Bool) -> Void {
@@ -411,19 +503,15 @@ class Utilities : NSObject{
         }
     }
     
+    /// Sends a delivery callback. `buttonLabel` is the title of the action button that was tapped;
+    /// pass nil for a tap on the notification itself and for non-click statuses.
     public static func callback(
         url: String,
         action: String,
+        buttonLabel: String? = nil,
         completionHandler: @escaping @Sendable (Result<Bool, Error>) -> Void
     ) {
-        let formattedDate: Any
-        if #available(iOS 8.0, *) {
-            let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ssXXX"
-            formattedDate = dateFormatter.string(from: Date())
-        } else {
-            formattedDate = Date()
-        }
+        let formattedDate = callbackTimestamp(Date())
 
         var updatedAction = action.uppercased()
         if !["RECEIVED", "CLICKED", "DISMISSED"].contains(updatedAction) {
@@ -433,11 +521,12 @@ class Utilities : NSObject{
         let payload: JSON = [
             "status": updatedAction,
             "eventType": "Delivery",
-            "timestamp": "\(updatedAction) at \(formattedDate)"
+            "timestamp": "\(formattedDate)",
+            "message": callbackMessage(status: updatedAction, buttonLabel: buttonLabel, timestamp: formattedDate),
         ]
 
         RequestHandler.shared.PerformRequest(
-            url: url,
+            url: FynoConfig.rewriteCallbackURL(url),
             method: "POST",
             payload: payload
         ) { @Sendable result in
@@ -448,6 +537,30 @@ class Utilities : NSObject{
                 completionHandler(.failure(error))
             }
         }
+    }
+    
+    /// `CLICKED "Reply" at <timestamp>` for an action button, `<STATUS> at <timestamp>` otherwise.
+    static func callbackMessage(status: String, buttonLabel: String?, timestamp: String) -> String {
+        if status == "CLICKED", let label = buttonLabel, !label.isEmpty {
+            return "\(status) \"\(label)\" at \(timestamp)"
+        }
+        return "\(status) at \(timestamp)"
+    }
+
+    /// Title of the payload action button whose `link` is `identifier` (buttons are registered with
+    /// the link as their identifier). Nil when no button matches.
+    static func actionButtonTitle(for identifier: String, in userInfo: [AnyHashable: Any]) -> String? {
+        parseActions(userInfo["actions"]).first { $0.link == identifier }?.title
+    }
+
+    /// ISO-8601 timestamp, independent of the device's calendar and locale
+    /// (a Thai or Japanese calendar would otherwise produce e.g. year 2569).
+    static func callbackTimestamp(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ssXXX"
+        return formatter.string(from: date)
     }
     
     public static func updateUserName(
@@ -621,8 +734,12 @@ class Utilities : NSObject{
     
     public static func setDistinctID(distinctID:String)->Void{
         let currentLevelKey = "distinctID"
-        let currentLevel = distinctID
-        preferences.set(currentLevel, forKey: currentLevelKey)
+        // The cached name belongs to the previous profile; without clearing it, identify() on a new
+        // profile with the same name would skip sending the name.
+        if getDistinctID() != distinctID {
+            preferences.removeObject(forKey: "userName")
+        }
+        preferences.set(distinctID, forKey: currentLevelKey)
     }
     
     public static func getDistinctID ()->String
@@ -632,6 +749,23 @@ class Utilities : NSObject{
             return preferences.string(forKey: currentLevelKey) ?? ""
         }
         return ""
+    }
+    
+    /// Error to report when a profile-scoped call is made before `initializeApp` has succeeded, else nil.
+    static func notReadyError() -> NSError? {
+        if !isFynoInitialized() {
+            return NSError(domain: "FynoSDK", code: 1, userInfo: [NSLocalizedDescriptionKey: "fyno instance not initialized"])
+        }
+        if getDistinctID().isEmpty {
+            return NSError(domain: "FynoSDK", code: 2, userInfo: [NSLocalizedDescriptionKey: "fyno profile not created yet; call initializeApp and wait for it to succeed"])
+        }
+        return nil
+    }
+    
+    /// Removes the "apns_token:" / "fcm_token:" prefix. Returns "" when there is no token value.
+    static func stripTokenPrefix(_ token: String) -> String {
+        guard let separator = token.firstIndex(of: ":") else { return token }
+        return String(token[token.index(after: separator)...])
     }
     
     public static func setFynoInitialized() -> Void{

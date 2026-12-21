@@ -27,6 +27,20 @@
       },
       {
         "kind": "Import",
+        "name": "os",
+        "printedName": "os",
+        "declKind": "Import",
+        "moduleName": "fyno"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "fyno"
+      },
+      {
+        "kind": "Import",
         "name": "Foundation",
         "printedName": "Foundation",
         "declKind": "Import",
@@ -55,7 +69,8 @@
         "mangledName": "$s4fyno7PayloadC",
         "moduleName": "fyno",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "hasMissingDesignatedInitializers": true,
         "conformances": [
@@ -72,6 +87,20 @@
             "printedName": "Escapable",
             "usr": "s:s9EscapableP",
             "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
           }
         ]
       },
@@ -216,7 +245,6 @@
               "Final",
               "HasStorage",
               "AccessControl",
-              "Nonisolated",
               "ObjC"
             ],
             "isLet": true,
@@ -277,7 +305,7 @@
           {
             "kind": "Function",
             "name": "initializeApp",
-            "printedName": "initializeApp(workspaceID:integrationID:distinctId:version:completionHandler:)",
+            "printedName": "initializeApp(workspaceID:integrationID:distinctId:version:baseURL:callbackBaseURL:completionHandler:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -308,6 +336,36 @@
                 "printedName": "Swift.String",
                 "hasDefaultArg": true,
                 "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               },
               {
                 "kind": "TypeFunc",
@@ -343,8 +401,8 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:4fynoAAC13initializeApp11workspaceID011integrationE010distinctId7version17completionHandlerySS_S3Sys6ResultOySbs5Error_pGYbctF",
-            "mangledName": "$s4fynoAAC13initializeApp11workspaceID011integrationE010distinctId7version17completionHandlerySS_S3Sys6ResultOySbs5Error_pGYbctF",
+            "usr": "s:4fynoAAC13initializeApp11workspaceID011integrationE010distinctId7version7baseURL012callbackBaseK017completionHandlerySS_S4SSgAKys6ResultOySbs5Error_pGYbctF",
+            "mangledName": "$s4fynoAAC13initializeApp11workspaceID011integrationE010distinctId7version7baseURL012callbackBaseK017completionHandlerySS_S4SSgAKys6ResultOySbs5Error_pGYbctF",
             "moduleName": "fyno",
             "declAttributes": [
               "AccessControl"
@@ -396,7 +454,8 @@
             "mangledName": "$s4fynoAAC24getPushNotificationTokenSSyF",
             "moduleName": "fyno",
             "declAttributes": [
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -957,6 +1016,67 @@
           },
           {
             "kind": "Function",
+            "name": "setLogHandler",
+            "printedName": "setLogHandler(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((Swift.String, Swift.String) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String, Swift.String) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Swift.String, Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@fyno@objc(cs)fyno(im)setLogHandler:",
+            "mangledName": "$s4fynoAAC13setLogHandleryyySS_SStYbcSgF",
+            "moduleName": "fyno",
+            "declAttributes": [
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "handleDidReceive",
             "printedName": "handleDidReceive(_:withContentHandler:)",
             "children": [
@@ -1103,10 +1223,8 @@
             "usr": "s:4fynoAAC18handleNotification8userInfo17completionHandlerySDys11AnyHashableVypG_ySo33UNNotificationPresentationOptionsVctF",
             "mangledName": "$s4fynoAAC18handleNotification8userInfo17completionHandlerySDys11AnyHashableVypG_ySo33UNNotificationPresentationOptionsVctF",
             "moduleName": "fyno",
-            "intro_iOS": "14.0",
             "declAttributes": [
-              "AccessControl",
-              "Available"
+              "AccessControl"
             ],
             "funcSelfKind": "NonMutating"
           }
@@ -1128,38 +1246,10 @@
         "conformances": [
           {
             "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Equatable",
-            "printedName": "Equatable",
-            "usr": "s:SQ",
-            "mangledName": "$sSQ"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Hashable",
-            "printedName": "Hashable",
-            "usr": "s:SH",
-            "mangledName": "$sSH"
-          },
-          {
-            "kind": "Conformance",
-            "name": "CVarArg",
-            "printedName": "CVarArg",
-            "usr": "s:s7CVarArgP",
-            "mangledName": "$ss7CVarArgP"
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
           },
           {
             "kind": "Conformance",
@@ -1170,10 +1260,24 @@
           },
           {
             "kind": "Conformance",
-            "name": "_KeyValueCodingAndObserving",
-            "printedName": "_KeyValueCodingAndObserving",
-            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
-            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
           },
           {
             "kind": "Conformance",
@@ -1184,10 +1288,38 @@
           },
           {
             "kind": "Conformance",
-            "name": "CustomDebugStringConvertible",
-            "printedName": "CustomDebugStringConvertible",
-            "usr": "s:s28CustomDebugStringConvertibleP",
-            "mangledName": "$ss28CustomDebugStringConvertibleP"
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
           }
         ]
       },
@@ -1274,38 +1406,10 @@
         "conformances": [
           {
             "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Equatable",
-            "printedName": "Equatable",
-            "usr": "s:SQ",
-            "mangledName": "$sSQ"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Hashable",
-            "printedName": "Hashable",
-            "usr": "s:SH",
-            "mangledName": "$sSH"
-          },
-          {
-            "kind": "Conformance",
-            "name": "CVarArg",
-            "printedName": "CVarArg",
-            "usr": "s:s7CVarArgP",
-            "mangledName": "$ss7CVarArgP"
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
           },
           {
             "kind": "Conformance",
@@ -1316,10 +1420,24 @@
           },
           {
             "kind": "Conformance",
-            "name": "_KeyValueCodingAndObserving",
-            "printedName": "_KeyValueCodingAndObserving",
-            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
-            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
           },
           {
             "kind": "Conformance",
@@ -1330,10 +1448,24 @@
           },
           {
             "kind": "Conformance",
-            "name": "CustomDebugStringConvertible",
-            "printedName": "CustomDebugStringConvertible",
-            "usr": "s:s28CustomDebugStringConvertibleP",
-            "mangledName": "$ss28CustomDebugStringConvertibleP"
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
           }
         ]
       }
@@ -1342,1731 +1474,1787 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/ConnectionStateMonitor.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/ConnectionStateMonitor.swift",
       "kind": "BooleanLiteral",
       "offset": 232,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/ConnectionStateMonitor.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/ConnectionStateMonitor.swift",
       "kind": "StringLiteral",
       "offset": 359,
       "length": 22,
       "value": "\"NetworkStatusChanged\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/FynoLog.swift",
       "kind": "StringLiteral",
-      "offset": 88,
-      "length": 6,
-      "value": "\"live\""
+      "offset": 700,
+      "length": 13,
+      "value": "\"io.fyno.sdk\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
-      "kind": "StringLiteral",
-      "offset": 1292,
-      "length": 28,
-      "value": "\"https:\/\/api.dev.fyno.io\/v2\""
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/FynoLog.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2987,
+      "length": 5,
+      "value": "false"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
       "kind": "StringLiteral",
-      "offset": 1352,
+      "offset": 1214,
       "length": 24,
       "value": "\"https:\/\/api.fyno.io\/v2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
       "kind": "StringLiteral",
-      "offset": 1402,
+      "offset": 1264,
       "length": 9,
       "value": "\"profile\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
       "kind": "StringLiteral",
-      "offset": 1440,
+      "offset": 1302,
       "length": 7,
       "value": "\"event\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
       "kind": "Array",
-      "offset": 1479,
+      "offset": 1341,
       "length": 132,
       "value": "[\"callback.dev.fyno.io\", \"callback.fyno.io\", \"callback.dev.eu.fyno.io\", \"callback.eu.fyno.io\"]"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/Payload.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
       "kind": "StringLiteral",
-      "offset": 200,
-      "length": 2,
-      "value": "\"\""
+      "offset": 1875,
+      "length": 13,
+      "value": "\"FynoBaseURL\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/Payload.swift",
-      "kind": "IntegerLiteral",
-      "offset": 219,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/Payload.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/FynoUtils.swift",
       "kind": "StringLiteral",
-      "offset": 243,
-      "length": 2,
-      "value": "\"\""
+      "offset": 1925,
+      "length": 21,
+      "value": "\"FynoCallbackBaseURL\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/Payload.swift",
-      "kind": "StringLiteral",
-      "offset": 272,
-      "length": 2,
-      "value": "\"\""
-    },
-    {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/Payload.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/Payload.swift",
       "kind": "StringLiteral",
       "offset": 291,
       "length": 2,
       "value": "\"\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/Payload.swift",
       "kind": "IntegerLiteral",
-      "offset": 614,
+      "offset": 310,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/Payload.swift",
+      "kind": "StringLiteral",
+      "offset": 334,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/Payload.swift",
+      "kind": "StringLiteral",
+      "offset": 363,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/Payload.swift",
+      "kind": "StringLiteral",
+      "offset": 382,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "kind": "IntegerLiteral",
+      "offset": 747,
       "length": 4,
       "value": "6000"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
       "kind": "IntegerLiteral",
-      "offset": 661,
+      "offset": 800,
       "length": 6,
       "value": "60000"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
       "kind": "IntegerLiteral",
-      "offset": 708,
+      "offset": 847,
       "length": 1,
       "value": "3"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
       "kind": "StringLiteral",
-      "offset": 924,
+      "offset": 1120,
       "length": 6,
       "value": "\"POST\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
-      "kind": "StringLiteral",
-      "offset": 2322,
-      "length": 2,
-      "value": "\"\""
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "kind": "Dictionary",
+      "offset": 2473,
+      "length": 3,
+      "value": "[]"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
       "kind": "StringLiteral",
-      "offset": 6388,
-      "length": 2,
-      "value": "\"\""
+      "offset": 2742,
+      "length": 22,
+      "value": "\"io.fyno.sdk.requests\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "kind": "StringLiteral",
+      "offset": 2861,
+      "length": 23,
+      "value": "\"io.fyno.sdk.callbacks\""
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "kind": "FloatLiteral",
+      "offset": 3216,
+      "length": 6,
+      "value": "1000.0"
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "kind": "FloatLiteral",
+      "offset": 3306,
+      "length": 6,
+      "value": "1000.0"
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "kind": "IntegerLiteral",
+      "offset": 8150,
+      "length": 4,
+      "value": "1000"
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "kind": "BooleanLiteral",
+      "offset": 9704,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/RequestHandler.swift",
+      "kind": "StringLiteral",
+      "offset": 15678,
+      "length": 8,
+      "value": "\".appex\""
+    },
+    {
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 198,
       "length": 9,
       "value": "\"fyno.db\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 242,
       "length": 10,
       "value": "\"requests\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 286,
       "length": 11,
       "value": "\"callbacks\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 328,
       "length": 4,
       "value": "\"id\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 364,
       "length": 5,
       "value": "\"url\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 406,
       "length": 11,
       "value": "\"post_data\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 452,
       "length": 8,
       "value": "\"method\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 504,
       "length": 19,
       "value": "\"last_processed_at\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/SQLHelper.swift",
       "kind": "StringLiteral",
       "offset": 558,
       "length": 8,
       "value": "\"status\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 338,
       "length": 2,
       "value": "\"\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "IntegerLiteral",
       "offset": 430,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 716,
       "length": 9,
       "value": "\"iPod5,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 772,
       "length": 29,
       "value": "\"iPod touch (5th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 819,
       "length": 9,
       "value": "\"iPod7,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 875,
       "length": 29,
       "value": "\"iPod touch (6th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 922,
       "length": 9,
       "value": "\"iPod9,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 978,
       "length": 29,
       "value": "\"iPod touch (7th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1025,
       "length": 11,
       "value": "\"iPhone3,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1038,
       "length": 11,
       "value": "\"iPhone3,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1051,
       "length": 11,
       "value": "\"iPhone3,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1081,
       "length": 10,
       "value": "\"iPhone 4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1109,
       "length": 11,
       "value": "\"iPhone4,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1165,
       "length": 11,
       "value": "\"iPhone 4s\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1194,
       "length": 11,
       "value": "\"iPhone5,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1207,
       "length": 11,
       "value": "\"iPhone5,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1250,
       "length": 10,
       "value": "\"iPhone 5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1278,
       "length": 11,
       "value": "\"iPhone5,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1291,
       "length": 11,
       "value": "\"iPhone5,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1334,
       "length": 11,
       "value": "\"iPhone 5c\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1363,
       "length": 11,
       "value": "\"iPhone6,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1376,
       "length": 11,
       "value": "\"iPhone6,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1419,
       "length": 11,
       "value": "\"iPhone 5s\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1448,
       "length": 11,
       "value": "\"iPhone7,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1504,
       "length": 10,
       "value": "\"iPhone 6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1532,
       "length": 11,
       "value": "\"iPhone7,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1588,
       "length": 15,
       "value": "\"iPhone 6 Plus\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1621,
       "length": 11,
       "value": "\"iPhone8,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1677,
       "length": 11,
       "value": "\"iPhone 6s\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1706,
       "length": 11,
       "value": "\"iPhone8,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1762,
       "length": 16,
       "value": "\"iPhone 6s Plus\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1796,
       "length": 11,
       "value": "\"iPhone9,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1809,
       "length": 11,
       "value": "\"iPhone9,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1852,
       "length": 10,
       "value": "\"iPhone 7\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1880,
       "length": 11,
       "value": "\"iPhone9,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1893,
       "length": 11,
       "value": "\"iPhone9,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1936,
       "length": 15,
       "value": "\"iPhone 7 Plus\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1969,
       "length": 12,
       "value": "\"iPhone10,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 1983,
       "length": 12,
       "value": "\"iPhone10,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2025,
       "length": 10,
       "value": "\"iPhone 8\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2053,
       "length": 12,
       "value": "\"iPhone10,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2067,
       "length": 12,
       "value": "\"iPhone10,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2109,
       "length": 15,
       "value": "\"iPhone 8 Plus\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2142,
       "length": 12,
       "value": "\"iPhone10,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2156,
       "length": 12,
       "value": "\"iPhone10,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2198,
       "length": 10,
       "value": "\"iPhone X\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2226,
       "length": 12,
       "value": "\"iPhone11,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2282,
       "length": 11,
       "value": "\"iPhone XS\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2311,
       "length": 12,
       "value": "\"iPhone11,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2325,
       "length": 12,
       "value": "\"iPhone11,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2367,
       "length": 15,
       "value": "\"iPhone XS Max\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2400,
       "length": 12,
       "value": "\"iPhone11,8\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2456,
       "length": 11,
       "value": "\"iPhone XR\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2485,
       "length": 12,
       "value": "\"iPhone12,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2541,
       "length": 11,
       "value": "\"iPhone 11\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2570,
       "length": 12,
       "value": "\"iPhone12,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2626,
       "length": 15,
       "value": "\"iPhone 11 Pro\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2659,
       "length": 12,
       "value": "\"iPhone12,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2715,
       "length": 19,
       "value": "\"iPhone 11 Pro Max\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2752,
       "length": 12,
       "value": "\"iPhone13,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2808,
       "length": 16,
       "value": "\"iPhone 12 mini\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2842,
       "length": 12,
       "value": "\"iPhone13,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2898,
       "length": 11,
       "value": "\"iPhone 12\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2927,
       "length": 12,
       "value": "\"iPhone13,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 2983,
       "length": 15,
       "value": "\"iPhone 12 Pro\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3016,
       "length": 12,
       "value": "\"iPhone13,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3072,
       "length": 19,
       "value": "\"iPhone 12 Pro Max\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3109,
       "length": 12,
       "value": "\"iPhone14,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3165,
       "length": 16,
       "value": "\"iPhone 13 mini\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3199,
       "length": 12,
       "value": "\"iPhone14,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3255,
       "length": 11,
       "value": "\"iPhone 13\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3284,
       "length": 12,
       "value": "\"iPhone14,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3340,
       "length": 15,
       "value": "\"iPhone 13 Pro\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3373,
       "length": 12,
       "value": "\"iPhone14,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3429,
       "length": 19,
       "value": "\"iPhone 13 Pro Max\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3466,
       "length": 12,
       "value": "\"iPhone14,7\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3522,
       "length": 11,
       "value": "\"iPhone 14\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3551,
       "length": 12,
       "value": "\"iPhone14,8\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3607,
       "length": 16,
       "value": "\"iPhone 14 Plus\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3641,
       "length": 12,
       "value": "\"iPhone15,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3697,
       "length": 15,
       "value": "\"iPhone 14 Pro\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3730,
       "length": 12,
       "value": "\"iPhone15,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3786,
       "length": 19,
       "value": "\"iPhone 14 Pro Max\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3823,
       "length": 11,
       "value": "\"iPhone8,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3879,
       "length": 11,
       "value": "\"iPhone SE\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3908,
       "length": 12,
       "value": "\"iPhone12,8\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 3964,
       "length": 28,
       "value": "\"iPhone SE (2nd generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4010,
       "length": 12,
       "value": "\"iPhone14,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4066,
       "length": 28,
       "value": "\"iPhone SE (3rd generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4112,
       "length": 9,
       "value": "\"iPad2,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4123,
       "length": 9,
       "value": "\"iPad2,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4134,
       "length": 9,
       "value": "\"iPad2,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4145,
       "length": 9,
       "value": "\"iPad2,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4168,
       "length": 8,
       "value": "\"iPad 2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4194,
       "length": 9,
       "value": "\"iPad3,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4205,
       "length": 9,
       "value": "\"iPad3,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4216,
       "length": 9,
       "value": "\"iPad3,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4250,
       "length": 23,
       "value": "\"iPad (3rd generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4291,
       "length": 9,
       "value": "\"iPad3,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4302,
       "length": 9,
       "value": "\"iPad3,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4313,
       "length": 9,
       "value": "\"iPad3,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4347,
       "length": 23,
       "value": "\"iPad (4th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4388,
       "length": 10,
       "value": "\"iPad6,11\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4400,
       "length": 10,
       "value": "\"iPad6,12\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4444,
       "length": 23,
       "value": "\"iPad (5th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4485,
       "length": 9,
       "value": "\"iPad7,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4496,
       "length": 9,
       "value": "\"iPad7,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4541,
       "length": 23,
       "value": "\"iPad (6th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4582,
       "length": 10,
       "value": "\"iPad7,11\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4594,
       "length": 10,
       "value": "\"iPad7,12\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4638,
       "length": 23,
       "value": "\"iPad (7th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4679,
       "length": 10,
       "value": "\"iPad11,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4691,
       "length": 10,
       "value": "\"iPad11,7\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4735,
       "length": 23,
       "value": "\"iPad (8th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4776,
       "length": 10,
       "value": "\"iPad12,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4788,
       "length": 10,
       "value": "\"iPad12,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4832,
       "length": 23,
       "value": "\"iPad (9th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4873,
       "length": 11,
       "value": "\"iPad13,18\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4886,
       "length": 11,
       "value": "\"iPad13,19\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4929,
       "length": 24,
       "value": "\"iPad (10th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4971,
       "length": 9,
       "value": "\"iPad4,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4982,
       "length": 9,
       "value": "\"iPad4,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 4993,
       "length": 9,
       "value": "\"iPad4,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5027,
       "length": 10,
       "value": "\"iPad Air\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5055,
       "length": 9,
       "value": "\"iPad5,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5066,
       "length": 9,
       "value": "\"iPad5,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5111,
       "length": 12,
       "value": "\"iPad Air 2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5141,
       "length": 10,
       "value": "\"iPad11,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5153,
       "length": 10,
       "value": "\"iPad11,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5197,
       "length": 27,
       "value": "\"iPad Air (3rd generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5242,
       "length": 10,
       "value": "\"iPad13,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5254,
       "length": 10,
       "value": "\"iPad13,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5298,
       "length": 27,
       "value": "\"iPad Air (4th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5343,
       "length": 11,
       "value": "\"iPad13,16\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5356,
       "length": 11,
       "value": "\"iPad13,17\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5399,
       "length": 27,
       "value": "\"iPad Air (5th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5444,
       "length": 9,
       "value": "\"iPad2,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5455,
       "length": 9,
       "value": "\"iPad2,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5466,
       "length": 9,
       "value": "\"iPad2,7\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5500,
       "length": 11,
       "value": "\"iPad mini\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5529,
       "length": 9,
       "value": "\"iPad4,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5540,
       "length": 9,
       "value": "\"iPad4,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5551,
       "length": 9,
       "value": "\"iPad4,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5585,
       "length": 13,
       "value": "\"iPad mini 2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5616,
       "length": 9,
       "value": "\"iPad4,7\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5627,
       "length": 9,
       "value": "\"iPad4,8\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5638,
       "length": 9,
       "value": "\"iPad4,9\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5672,
       "length": 13,
       "value": "\"iPad mini 3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5703,
       "length": 9,
       "value": "\"iPad5,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5714,
       "length": 9,
       "value": "\"iPad5,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5759,
       "length": 13,
       "value": "\"iPad mini 4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5790,
       "length": 10,
       "value": "\"iPad11,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5802,
       "length": 10,
       "value": "\"iPad11,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5846,
       "length": 28,
       "value": "\"iPad mini (5th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5892,
       "length": 10,
       "value": "\"iPad14,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5904,
       "length": 10,
       "value": "\"iPad14,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5948,
       "length": 28,
       "value": "\"iPad mini (6th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 5994,
       "length": 9,
       "value": "\"iPad6,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6005,
       "length": 9,
       "value": "\"iPad6,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6050,
       "length": 21,
       "value": "\"iPad Pro (9.7-inch)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6089,
       "length": 9,
       "value": "\"iPad7,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6100,
       "length": 9,
       "value": "\"iPad7,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6145,
       "length": 22,
       "value": "\"iPad Pro (10.5-inch)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6185,
       "length": 9,
       "value": "\"iPad8,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6196,
       "length": 9,
       "value": "\"iPad8,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6207,
       "length": 9,
       "value": "\"iPad8,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6218,
       "length": 9,
       "value": "\"iPad8,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6241,
       "length": 37,
       "value": "\"iPad Pro (11-inch) (1st generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6296,
       "length": 9,
       "value": "\"iPad8,9\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6307,
       "length": 10,
       "value": "\"iPad8,10\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6352,
       "length": 37,
       "value": "\"iPad Pro (11-inch) (2nd generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6407,
       "length": 10,
       "value": "\"iPad13,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6419,
       "length": 10,
       "value": "\"iPad13,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6431,
       "length": 10,
       "value": "\"iPad13,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6443,
       "length": 10,
       "value": "\"iPad13,7\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6463,
       "length": 37,
       "value": "\"iPad Pro (11-inch) (3rd generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6518,
       "length": 10,
       "value": "\"iPad14,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6530,
       "length": 10,
       "value": "\"iPad14,4\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6574,
       "length": 37,
       "value": "\"iPad Pro (11-inch) (4th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6629,
       "length": 9,
       "value": "\"iPad6,7\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6640,
       "length": 9,
       "value": "\"iPad6,8\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6685,
       "length": 39,
       "value": "\"iPad Pro (12.9-inch) (1st generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6742,
       "length": 9,
       "value": "\"iPad7,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6753,
       "length": 9,
       "value": "\"iPad7,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6798,
       "length": 39,
       "value": "\"iPad Pro (12.9-inch) (2nd generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6855,
       "length": 9,
       "value": "\"iPad8,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6866,
       "length": 9,
       "value": "\"iPad8,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6877,
       "length": 9,
       "value": "\"iPad8,7\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6888,
       "length": 9,
       "value": "\"iPad8,8\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6911,
       "length": 39,
       "value": "\"iPad Pro (12.9-inch) (3rd generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6968,
       "length": 10,
       "value": "\"iPad8,11\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 6980,
       "length": 10,
       "value": "\"iPad8,12\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7024,
       "length": 39,
       "value": "\"iPad Pro (12.9-inch) (4th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7081,
       "length": 10,
       "value": "\"iPad13,8\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7093,
       "length": 10,
       "value": "\"iPad13,9\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7105,
       "length": 11,
       "value": "\"iPad13,10\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7118,
       "length": 11,
       "value": "\"iPad13,11\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7137,
       "length": 39,
       "value": "\"iPad Pro (12.9-inch) (5th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7194,
       "length": 10,
       "value": "\"iPad14,5\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7206,
       "length": 10,
       "value": "\"iPad14,6\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7250,
       "length": 39,
       "value": "\"iPad Pro (12.9-inch) (6th generation)\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7307,
       "length": 12,
       "value": "\"AppleTV5,3\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7363,
       "length": 10,
       "value": "\"Apple TV\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7391,
       "length": 12,
       "value": "\"AppleTV6,2\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7447,
       "length": 13,
       "value": "\"Apple TV 4K\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7478,
       "length": 19,
       "value": "\"AudioAccessory1,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7534,
       "length": 9,
       "value": "\"HomePod\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7561,
       "length": 19,
       "value": "\"AudioAccessory5,1\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7617,
       "length": 14,
       "value": "\"HomePod mini\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7649,
       "length": 6,
       "value": "\"i386\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7657,
       "length": 8,
       "value": "\"x86_64\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7667,
       "length": 7,
       "value": "\"arm64\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7705,
       "length": 104,
       "value": "\"Simulator \""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7768,
       "length": 28,
       "value": "\"SIMULATOR_MODEL_IDENTIFIER\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7801,
       "length": 5,
       "value": "\"iOS\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/UIDevice.swift",
       "kind": "StringLiteral",
       "offset": 7808,
       "length": 1,
       "value": "\"\""
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/Utilities.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/Utilities.swift",
       "kind": "BooleanLiteral",
-      "offset": 4755,
+      "offset": 9997,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/Utilities.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/Utilities.swift",
       "kind": "BooleanLiteral",
-      "offset": 13745,
+      "offset": 19768,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/viramjain\/workspace\/ios-sdk\/Sources\/fyno\/fyno.swift",
+      "filePath": "\/Users\/viramjain\/fyno\/ios-sdk\/Sources\/fyno\/fyno.swift",
       "kind": "StringLiteral",
-      "offset": 1585,
+      "offset": 1550,
       "length": 6,
       "value": "\"live\""
     }

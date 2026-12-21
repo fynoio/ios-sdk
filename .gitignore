@@ -7,3 +7,10 @@ DerivedData/
 .swiftpm/config/registries.json
 .swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
 .netrc
+
+# Swift Package Manager
+.build/
+.swiftpm/xcode/xcuserdata/
+
+# Example app
+Example

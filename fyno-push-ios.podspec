@@ -2,7 +2,7 @@
 
 Pod::Spec.new do |spec|
     spec.name         = "fyno-push-ios"
-    spec.version      = "4.0.4"
+    spec.version      = "4.1.0"
     spec.summary      = "Fyno's iOS SDK."
   
     spec.description  = <<-DESC
@@ -22,10 +22,10 @@ Pod::Spec.new do |spec|
   
     spec.swift_version = "6.0"
   
-    spec.source_files = "Sources/**/*.swift"
+    spec.source_files = "Sources/fyno/**/*.swift"
     # Adjust the source file path accordingly.
   
-    spec.ios.deployment_target = "13.0"
+    spec.ios.deployment_target = "15.0"
     # Adjust the deployment target as needed.
   
     spec.dependency "FMDB", "~> 2.7.5"
